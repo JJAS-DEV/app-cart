@@ -1,4 +1,4 @@
-import { Component, EventEmitter, input, Input, Output } from '@angular/core';
+import { Component, EventEmitter, input, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CartItem } from '../../models/cartItem';
 
 @Component({
@@ -6,22 +6,40 @@ import { CartItem } from '../../models/cartItem';
   imports: [],
   templateUrl: './cart.component.html',
 })
-export class CartComponent {
+export class CartComponent implements OnChanges {
   @Input()
-  items:CartItem[] =[];
-  @Input()
-  total!:number;
+  items: CartItem[] = [];
+  total!: number;
 
 
-  
+
+
 
   @Output()
-  idProductEvenetEmitter= new EventEmitter<number>();
+  idProductEvenetEmitter = new EventEmitter<number>();
 
 
-  onDeleteCart(id:number){
+  ngOnChanges(changes: SimpleChanges): void {
+    let itemsChanges = changes['items'];
+    this.calculeTotal();
+      this.saveSession();
+    
+
+
+
+  }
+  onDeleteCart(id: number) {
     this.idProductEvenetEmitter.emit(id);
   }
+  calculeTotal(): void {
 
- 
+    this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
+    // this.saveSession();
+
+  }
+
+  saveSession(): void {
+    sessionStorage.setItem('cart', JSON.stringify(this.items));
+  }
+
 }

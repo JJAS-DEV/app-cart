@@ -5,29 +5,31 @@ import { CatalogoComponent } from './catalogo/catalogo.component';
 import { CartComponent } from './cart/cart.component';
 import { CartItem } from '../models/cartItem';
 import { NavbarComponent } from './navbar/navbar.component';
+import { CartModalComponent } from './cart-modal/cart-modal.component';
 
 @Component({
   selector: 'cart-app',
-  imports: [CatalogoComponent, CartComponent, NavbarComponent],
+  imports: [CatalogoComponent, NavbarComponent,CartModalComponent],
   templateUrl: './cart-app.component.html',
 })
 export class CartAppComponent implements OnInit {
 
   products: Product[] = [];
   items: CartItem[] = [];
-  total: number = 0;
+  // total: number = 0;
+  
   showCart: boolean = false;
 
   ngOnInit(): void {
     this.products = this.productService.findAll();
     this.items = JSON.parse(sessionStorage.getItem('cart')!|| '[]');
-    this.calculeTotal();
+    // this.calculeTotal();
 
   }
   constructor(private productService: ProductService) {
-    this.saveSession();
+    // this.saveSession();
 
-    this.calculeTotal();
+    // this.calculeTotal();
 
 
   }
@@ -36,16 +38,16 @@ export class CartAppComponent implements OnInit {
     const hasItem = this.items.find(item => item.product.id === product.id);
     if (hasItem) {
       hasItem.quantity++;
-      this.saveSession();
+      // this.saveSession();
 
-      this.calculeTotal();
+      // this.calculeTotal();
 
       return;
     } else {
       this.items = [...this.items, { product, quantity: 1 }];
-      this.saveSession();
+      // this.saveSession();
 
-      this.calculeTotal();
+      // this.calculeTotal();
 
 
     }
@@ -56,19 +58,19 @@ export class CartAppComponent implements OnInit {
   }
   onDeleteCart(id: number) {
     this.items = this.items.filter(item => item.product.id !== id);
-
-    this.calculeTotal();
+    sessionStorage.removeItem('cart');
+    // this.calculeTotal();
   }
-  calculeTotal(): void {
+  // calculeTotal(): void {
 
-    this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
-        this.saveSession();
+  //   this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
+  //       // this.saveSession();
 
-  }
+  // }
 
-  saveSession(): void {
-    sessionStorage.setItem('cart', JSON.stringify(this.items));
-  }
+  // saveSession(): void {
+  //   sessionStorage.setItem('cart', JSON.stringify(this.items));
+  // }
 
   opencart(): void {
     this.showCart = !this.showCart;
