@@ -1,4 +1,6 @@
-<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+<nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark"
+
+>
   <div class="container-fluid">
     <a class="navbar-brand" href="#">cart-app</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
@@ -7,10 +9,13 @@
     <div class="collapse navbar-collapse" id="navbarText">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="#">Home</a>
+          <a class="nav-link active" aria-current="page" [routerLink]="['/catalog']"
+          [state]="{products:products}">catalogo</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" (click)="openCart()" role="button">cart {{items.length}}</a>
+          <a class="nav-link" [routerLink]="['/cart']"
+           [state]="{items, total}"
+            role="button">cart {{items.length}}  </a>
         </li>
        
       </ul>
@@ -18,3 +23,5 @@
     </div>
   </div>
 </nav>
+
+

@@ -1,25 +1,19 @@
-<navbar [items]="items" (open)="opencart()" />
+<navbar [items]="items" (open)="opencart()"
+[total]="total"
+
+ />
+ <!-- [products]="products" -->
+
 <div class="container my-4">
 
 
-    <h2>Catálogo de productos</h2>
-
-    <catalogo [products]="products" (cartEventEmitter)="onAddToCart($event)" />
+ 
 
 
 
-
+    <router-outlet></router-outlet> 
 
 
     <!-- Carrito -->
-    @if(showCart){
-
-    <cart-modal 
-    [items]="items" 
-    (idProductEvenetEmitter)="onDeleteCart($event)" 
-    (open)="opencart()"
-     />
-
-
-    }
+    
 </div>

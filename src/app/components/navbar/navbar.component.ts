@@ -1,17 +1,21 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CartItem } from '../../models/cartItem';
+import { RouterModule } from '@angular/router';
+import { products } from '../../data/product.data';
+import { Product } from '../../models/product';
 
 @Component({
   selector: 'navbar',
-  imports: [],
+  imports: [RouterModule],
   templateUrl: './navbar.component.html',
 })
 export class NavbarComponent {
   @Input() items: CartItem[] = [];
+  @Input() products:Product[]=[];
+  @Input() total:number=0;
 
-   @Output() open = new EventEmitter();
 
-  openCart(): void{
-    this.open.emit();
-  }
+
+
+ 
 }

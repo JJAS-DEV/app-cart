@@ -1,45 +1,33 @@
 import { Component, EventEmitter, input, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { CartItem } from '../../models/cartItem';
+import { SharingDataService } from '../../services/sharing-data.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'cart',
   imports: [],
   templateUrl: './cart.component.html',
 })
-export class CartComponent implements OnChanges {
-  @Input()
+export class CartComponent   {
   items: CartItem[] = [];
-  total!: number;
+  total: number= 0;
 
-
-
-
-
-  @Output()
-  idProductEvenetEmitter = new EventEmitter<number>();
-
-
-  ngOnChanges(changes: SimpleChanges): void {
-    let itemsChanges = changes['items'];
-    this.calculeTotal();
-      this.saveSession();
-    
-
-
+  constructor(private sharingDataService:SharingDataService,private router: Router){
+      this.items = this.router.getCurrentNavigation()?.extras.state!['items'];
+      this.total = this.router.getCurrentNavigation()?.extras.state!['total'];
 
   }
+
+
+
+
+
+
+
+  
   onDeleteCart(id: number) {
-    this.idProductEvenetEmitter.emit(id);
+    this.sharingDataService.idProductEvenetEmitter.emit(id);
   }
-  calculeTotal(): void {
-
-    this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
-    // this.saveSession();
-
-  }
-
-  saveSession(): void {
-    sessionStorage.setItem('cart', JSON.stringify(this.items));
-  }
+  
 
 }
