@@ -31,6 +31,7 @@ export class CartAppComponent implements OnInit {
 
     // this.products = this.productService.findAll();
     // this.store.dispatch(total());
+    this.store.dispatch(total());
 
     this.onDeleteCart();
     this.onAddToCart();
