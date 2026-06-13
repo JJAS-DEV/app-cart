@@ -12,7 +12,6 @@ import { Product } from '../../models/product';
 export class NavbarComponent {
   @Input() items: CartItem[] = [];
   @Input() products:Product[]=[];
-  @Input() total:number=0;
 
 
 

@@ -23,7 +23,6 @@ export class CartAppComponent implements OnInit {
 
   // products: Product[] = [];
   items: CartItem[] = [];
-  total: number = 0;
 
 
   showCart: boolean = false;
@@ -48,7 +47,7 @@ export class CartAppComponent implements OnInit {
 
     this.store.select((state)=>state.items).subscribe((state) => {
       this.items = state.items;
-      this.total = state.total;
+          this.saveSession();
 
       console.log("cambio el estado");
     });
@@ -66,7 +65,6 @@ export class CartAppComponent implements OnInit {
 
       this.store.dispatch(add({ product }));
       this.store.dispatch(total());
-      this.saveSession();
 
       // this.calculeTotal();
 
@@ -112,18 +110,13 @@ export class CartAppComponent implements OnInit {
 
           // this.calculeTotal();
           this.store.dispatch(remove({ id }));
+          this.store.dispatch(total());
 
-          this.saveSession();
 
-          this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
 
-            this.router.navigate(['/cart'], {
-              state: {
-                items: this.items, total: this.total,
-              }
-            })
+            this.router.navigate(['/cart']);
 
-          })
+        
         }
         if (result.isConfirmed) Swal.fire(
           {
