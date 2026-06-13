@@ -6,8 +6,11 @@ import { CartComponent } from './cart/cart.component';
 import { CartItem } from '../models/cartItem';
 import { NavbarComponent } from './navbar/navbar.component';
 import { Router, RouterOutlet } from '@angular/router';
-import { SharingDataService } from '../services/sharing-data.service';
 import Swal from 'sweetalert2'
+import { SharingDataService } from '../services/sharing-data.service';
+import { itemsReducer, itemsState } from '../store/items.reducer';
+import { Store } from '@ngrx/store';
+import { add, remove, total } from '../store/items.actions';
 
 
 @Component({
@@ -15,6 +18,7 @@ import Swal from 'sweetalert2'
   imports: [NavbarComponent, RouterOutlet],
   templateUrl: './cart-app.component.html',
 })
+
 export class CartAppComponent implements OnInit {
 
   // products: Product[] = [];
@@ -27,44 +31,44 @@ export class CartAppComponent implements OnInit {
   ngOnInit(): void {
 
     // this.products = this.productService.findAll();
-    this
+    // this.store.dispatch(total());
+
     this.onDeleteCart();
-    this.calculeTotal();
+    this.onAddToCart();
+    // this.calculeTotal();
 
 
 
   }
   constructor(
+    private store: Store<{ items: itemsState }>,
     private router: Router,
-    private productService: ProductService,
     private sharingdata: SharingDataService) {
-    this.items = JSON.parse(sessionStorage.getItem('cart')! || '[]');
+    // this.items = JSON.parse(sessionStorage.getItem('cart')! || '[]');
+
+    this.store.select((state)=>state.items).subscribe((state) => {
+      this.items = state.items;
+      this.total = state.total;
+
+      console.log("cambio el estado");
+    });
 
 
 
-    this.calculeTotal();
-    this.onAddToCart();
+    // this.calculeTotal();
+    //this.onAddToCart();
 
 
   }
   onAddToCart(): void {
+
     this.sharingdata.cartEventEmitter.subscribe(product => {
-      const hasItem = this.items.find(item => item.product.id === product.id);
-      if (hasItem) {
-        hasItem.quantity++;
-        this.saveSession();
 
-        this.calculeTotal();
+      this.store.dispatch(add({ product }));
+      this.store.dispatch(total());
+      this.saveSession();
 
-        return;
-      } else {
-        this.items = [...this.items, { product, quantity: 1 }];
-        this.saveSession();
-
-        this.calculeTotal();
-
-
-      }
+      // this.calculeTotal();
 
       Swal.fire({
         title: "shopping cart",
@@ -104,43 +108,44 @@ export class CartAppComponent implements OnInit {
         cancelButtonColor: "#d33",
         confirmButtonText: "Yes, delete it!"
       }).then((result) => {
-        if(result.isConfirmed){
-          
-            this.items = this.items.filter(item => item.product.id !== id);
-        this.calculeTotal();
-        this.saveSession();
+        if (result.isConfirmed) {
 
-        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          // this.calculeTotal();
+          this.store.dispatch(remove({ id }));
 
-          this.router.navigate(['/cart'], {
-            state: {
-              items: this.items, total: this.total,
-            }
+          this.saveSession();
+
+          this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+
+            this.router.navigate(['/cart'], {
+              state: {
+                items: this.items, total: this.total,
+              }
+            })
+
           })
-
-        })
         }
         if (result.isConfirmed) Swal.fire(
           {
-        
-          title: "eliminado!",
-          text: "Your file has been deleted.",
-          icon: "success"
-          
-        });
-    
+
+            title: "eliminado!",
+            text: "Your file has been deleted.",
+            icon: "success"
+
+          });
+
       });
 
 
     })
 
   }
-  calculeTotal(): void {
+  // calculeTotal(): void {
 
-    this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
-    this.saveSession();
+  //   this.total = this.items.reduce((acumulator, item) => acumulator + item.product.price * item.quantity, 0);
+  //   this.saveSession();
 
-  }
+  // }
 
   saveSession(): void {
     sessionStorage.setItem('cart', JSON.stringify(this.items));
