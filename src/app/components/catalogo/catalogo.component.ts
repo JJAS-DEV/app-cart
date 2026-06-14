@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { SharingDataService } from '../../services/sharing-data.service';
 import { ProductService } from '../../services/product.service';
 import { Store } from '@ngrx/store';
-import { load } from '../../store/products.actions';
+import { findAll, load } from '../../store/products.actions';
 
 @Component({
   selector: 'catalogo',
@@ -23,7 +23,7 @@ export class CatalogoComponent  implements OnInit {
     
   }
   ngOnInit(): void {
-    this.store.dispatch(load({products:this.producservice.findAll()}));
+    this.store.dispatch(load());
   }
  
 
